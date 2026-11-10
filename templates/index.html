@@ -1,0 +1,59 @@
+{{template "head" .}}
+<section class="hero">
+  <p class="kicker">{{.T.kicker}}</p>
+  <h1>{{.T.hero_a}} <em>{{.T.hero_b}}</em></h1>
+  <p class="lede">{{.T.lede}}</p>
+  <span class="stamp"><i></i>{{len .Servers}} {{if eq (len .Servers) 1}}{{.T.count_one}}{{else}}{{.T.count_many}}{{end}}</span>
+</section>
+
+<div class="cat"><h2>{{.T.servers}}</h2><div class="rule"></div></div>
+{{range .Servers}}
+<article class="card server" id="{{.Slug}}">
+  <div class="prose">
+    <h2 class="server-name">{{.Name}}
+      {{if not .Checked}}<span class="pill info">{{$.T.unknown}}</span>{{else if .State.Up}}<span class="pill ok">{{$.T.up}}</span>{{else}}<span class="pill danger">{{$.T.down}}</span>{{end}}
+      {{if .State.Version}}<span class="pill">{{$.T.version}} {{.State.Version}}</span>{{end}}
+    </h2>
+    <p>{{.Summary}}</p>
+
+    <h3>{{$.T.endpoint}}</h3>
+    <pre class="endpoint"><code>{{.Endpoint}}</code></pre>
+
+    <h3>{{$.T.tools}}</h3>
+    <ul class="tools">{{range .Tools}}<li><code>{{.Name}}</code>: {{.Desc}}</li>{{end}}</ul>
+
+    <h3>{{$.T.how}}</h3>
+    <p>{{$.T.how_claude_code}}</p>
+    <pre><code>claude mcp add --transport http {{.Slug}} {{.Endpoint}}</code></pre>
+    <ul class="how">
+      <li>{{$.T.how_claude_ai}}</li>
+      <li>{{$.T.how_chatgpt}}</li>
+      <li>{{$.T.how_other}}</li>
+    </ul>
+
+    <h3>{{$.T.privacy}}</h3>
+    <p>{{.Privacy}}</p>
+
+    <h3>{{$.T.origin}}</h3>
+    <p>{{$.T.origin_text}} <a href="{{.Upstream.URL}}">{{.Upstream.Name}}</a> ({{$.T.license}} {{.Upstream.License}}).</p>
+    {{if .Checked}}<p class="small">{{$.T.checked_at}} {{.State.Checked.Format "15:04"}} UTC · {{.State.Millis}} ms</p>{{end}}
+  </div>
+</article>
+{{end}}
+
+<div class="cat"><h2>{{.T.rules}}</h2><div class="rule"></div></div>
+<div class="card"><div class="prose"><ul class="rules">
+  <li>{{.T.rule_free}}</li>
+  <li>{{.T.rule_limit}}</li>
+  <li>{{.T.rule_model}}</li>
+  <li>{{.T.rule_nowarranty}} <a href="https://status.bolha.us">status.bolha.us</a>.</li>
+  <li>{{.T.rule_machines}} <a href="/servers.json">{{.Public}}/servers.json</a></li>
+</ul></div></div>
+
+<div class="cat"><h2>{{.T.legend}}</h2><div class="rule"></div></div>
+<dl class="legend">
+  <div><dt><span class="pill ok">{{.T.up}}</span></dt><dd>{{.T.legend_up}}</dd></div>
+  <div><dt><span class="pill danger">{{.T.down}}</span></dt><dd>{{.T.legend_down}}</dd></div>
+  <div><dt><span class="pill info">{{.T.unknown}}</span></dt><dd>{{.T.legend_unknown}}</dd></div>
+</dl>
+{{template "foot" .}}

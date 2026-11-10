@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "drawio",
+    "name": "draw.io",
+    "summary": {
+      "pt": "Diagramas a partir de uma conversa: fluxogramas, arquitetura, sequência, entidade-relacionamento, BPMN, redes e mais, em XML do draw.io ou Mermaid. O diagrama aparece na conversa e abre editável no draw.bolha.in.",
+      "en": "Diagrams from a conversation: flowcharts, architecture, sequence, entity-relationship, BPMN, networks and more, as draw.io XML or Mermaid. The diagram shows up in the chat and opens, editable, in draw.bolha.in."
+    },
+    "tools": [
+      {"name": "create_diagram", "desc": {
+        "pt": "desenha a partir de XML do draw.io ou de Mermaid (28 tipos de diagrama)",
+        "en": "draws from draw.io XML or Mermaid (28 diagram types)"}},
+      {"name": "search_shapes", "desc": {
+        "pt": "procura entre mais de 10 mil formas (AWS, Azure, GCP, Kubernetes, Cisco, UML, BPMN...)",
+        "en": "searches over 10,000 shapes (AWS, Azure, GCP, Kubernetes, Cisco, UML, BPMN...)"}},
+      {"name": "get_drawio_reference", "desc": {
+        "pt": "o guia de XML ou Mermaid que o modelo lê antes do primeiro diagrama",
+        "en": "the XML or Mermaid guide the model reads before its first diagram"}}
+    ],
+    "privacy": {
+      "pt": "Não guarda nada: sem conta, sem banco, e o conteúdo dos diagramas não vai para os logs. Quem escreve o diagrama é o seu modelo (Claude, ChatGPT...); ele só passa por aqui para virar desenho. A busca de formas consulta o serviço de ícones do diagrams.net com os termos pesquisados.",
+      "en": "Keeps nothing: no account, no database, and diagram content stays out of the logs. Your model (Claude, ChatGPT...) writes the diagram; it only passes through here to be drawn. Shape search asks the diagrams.net icon service with the search terms."
+    },
+    "upstream": {"name": "jgraph/drawio-mcp", "url": "https://github.com/jgraph/drawio-mcp", "license": "Apache-2.0"},
+    "probe": "http://drawio-mcp.bolha-editors.svc.cluster.local"
+  }
+]
