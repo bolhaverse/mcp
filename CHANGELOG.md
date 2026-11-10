@@ -3,6 +3,10 @@
 All notable changes to mcp. Versions follow [SemVer](https://semver.org/); images are
 published as `registry.gutocarvalho.net/images/mcp:<version>-<build>`.
 
+## 0.1.1 — 2026-11-09
+
+- The bolha menu (the floating "● bolha" button) now works on the page: its script and menu come from this same site.
+
 ## 0.1.0 — 2026-11-09
 
 - First version of mcp.bolha.io, the showcase of the bolha's open MCP servers, in Portuguese and English.

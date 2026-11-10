@@ -54,6 +54,9 @@ func TestSecurityHeadersEverywhere(t *testing.T) {
 		if !strings.Contains(csp, "default-src 'none'") || !strings.Contains(csp, "frame-ancestors 'none'") || strings.Contains(csp, "unsafe-inline") {
 			t.Errorf("%s: weak CSP %q", path, csp)
 		}
+		if !strings.Contains(csp, "script-src 'self'; connect-src 'self'") { // the edge's bolha-bar (same origin)
+			t.Errorf("%s: CSP blocks the bolha-bar: %q", path, csp)
+		}
 		if h.Get("Referrer-Policy") != "no-referrer" {
 			t.Errorf("%s: no Referrer-Policy", path)
 		}
