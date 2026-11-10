@@ -3,6 +3,10 @@
 All notable changes to mcp. Versions follow [SemVer](https://semver.org/); images are
 published as `registry.gutocarvalho.net/images/mcp:<version>-<build>`.
 
+## 0.2.0 — 2026-11-09
+
+- New server: **LibreTranslate** at `mcp.bolha.io/libretranslate/mcp`, machine translation (translate, detect, languages) through the bolha's LibreTranslate, with the same tools as the official LibreTranslate MCP.
+
 ## 0.1.1 — 2026-11-09
 
 - The bolha menu (the floating "● bolha" button) now works on the page: its script and menu come from this same site.

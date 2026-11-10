@@ -7,21 +7,78 @@
       "en": "Diagrams from a conversation: flowcharts, architecture, sequence, entity-relationship, BPMN, networks and more, as draw.io XML or Mermaid. The diagram shows up in the chat and opens, editable, in draw.bolha.in."
     },
     "tools": [
-      {"name": "create_diagram", "desc": {
-        "pt": "desenha a partir de XML do draw.io ou de Mermaid (28 tipos de diagrama)",
-        "en": "draws from draw.io XML or Mermaid (28 diagram types)"}},
-      {"name": "search_shapes", "desc": {
-        "pt": "procura entre mais de 10 mil formas (AWS, Azure, GCP, Kubernetes, Cisco, UML, BPMN...)",
-        "en": "searches over 10,000 shapes (AWS, Azure, GCP, Kubernetes, Cisco, UML, BPMN...)"}},
-      {"name": "get_drawio_reference", "desc": {
-        "pt": "o guia de XML ou Mermaid que o modelo lê antes do primeiro diagrama",
-        "en": "the XML or Mermaid guide the model reads before its first diagram"}}
+      {
+        "name": "create_diagram",
+        "desc": {
+          "pt": "desenha a partir de XML do draw.io ou de Mermaid (28 tipos de diagrama)",
+          "en": "draws from draw.io XML or Mermaid (28 diagram types)"
+        }
+      },
+      {
+        "name": "search_shapes",
+        "desc": {
+          "pt": "procura entre mais de 10 mil formas (AWS, Azure, GCP, Kubernetes, Cisco, UML, BPMN...)",
+          "en": "searches over 10,000 shapes (AWS, Azure, GCP, Kubernetes, Cisco, UML, BPMN...)"
+        }
+      },
+      {
+        "name": "get_drawio_reference",
+        "desc": {
+          "pt": "o guia de XML ou Mermaid que o modelo lê antes do primeiro diagrama",
+          "en": "the XML or Mermaid guide the model reads before its first diagram"
+        }
+      }
     ],
     "privacy": {
       "pt": "Não guarda nada: sem conta, sem banco, e o conteúdo dos diagramas não vai para os logs. Quem escreve o diagrama é o seu modelo (Claude, ChatGPT...); ele só passa por aqui para virar desenho. A busca de formas consulta o serviço de ícones do diagrams.net com os termos pesquisados.",
       "en": "Keeps nothing: no account, no database, and diagram content stays out of the logs. Your model (Claude, ChatGPT...) writes the diagram; it only passes through here to be drawn. Shape search asks the diagrams.net icon service with the search terms."
     },
-    "upstream": {"name": "jgraph/drawio-mcp", "url": "https://github.com/jgraph/drawio-mcp", "license": "Apache-2.0"},
+    "upstream": {
+      "name": "jgraph/drawio-mcp",
+      "url": "https://github.com/jgraph/drawio-mcp",
+      "license": "Apache-2.0"
+    },
     "probe": "http://drawio-mcp.bolha-editors.svc.cluster.local"
+  },
+  {
+    "slug": "libretranslate",
+    "name": "LibreTranslate",
+    "summary": {
+      "pt": "Tradução automática numa conversa: traduz textos entre dezenas de idiomas e detecta o idioma de um texto, usando o LibreTranslate da bolha (libretranslate.bolha.tools). Mesmas ferramentas do MCP oficial do LibreTranslate.",
+      "en": "Machine translation from a conversation: translates text between dozens of languages and detects the language of a text, using the bolha's LibreTranslate (libretranslate.bolha.tools). Same tools as the official LibreTranslate MCP."
+    },
+    "tools": [
+      {
+        "name": "translate",
+        "desc": {
+          "pt": "traduz um texto (até 5.000 caracteres por chamada), com até 3 alternativas",
+          "en": "translates a text (up to 5,000 characters per call), with up to 3 alternatives"
+        }
+      },
+      {
+        "name": "detect",
+        "desc": {
+          "pt": "detecta o idioma de um texto",
+          "en": "detects the language of a text"
+        }
+      },
+      {
+        "name": "languages",
+        "desc": {
+          "pt": "lista os idiomas e para quais cada um pode ser traduzido",
+          "en": "lists the languages and which ones each can be translated to"
+        }
+      }
+    ],
+    "privacy": {
+      "pt": "Não guarda nada: sem conta e sem banco. O texto vai para o LibreTranslate da bolha só para ser traduzido e não fica em log nenhum; o log tem apenas a ferramenta, o resultado, o número de caracteres e o tempo. Até 2 traduções ao mesmo tempo: em horário cheio, a resposta pode ser \"ocupado, tente de novo\".",
+      "en": "Keeps nothing: no account, no database. The text goes to the bolha's LibreTranslate only to be translated and stays out of every log; the log has only the tool, the result, the number of characters and the time. Up to 2 translations at a time: at busy times the answer may be \"busy, try again\"."
+    },
+    "upstream": {
+      "name": "open/bolha/libretranslate-mcp",
+      "url": "https://gitlab.gutocarvalho.net/open/bolha/libretranslate-mcp",
+      "license": "MIT"
+    },
+    "probe": "http://libretranslate-mcp.bolha-editors.svc.cluster.local"
   }
 ]
