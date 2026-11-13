@@ -3,6 +3,15 @@
 
 The showcase of the bolha's open MCP servers, at [mcp.bolha.io](https://mcp.bolha.io): what each server does, its address, how to add it to Claude, ChatGPT and other clients, and whether it is up right now.
 
+## Contents
+
+- [Using it](#using-it)
+- [Testing and security](#testing-and-security)
+- [Architecture](#architecture)
+- [Install](#install)
+- [Development](#development)
+- [License](#license)
+
 ## Using it
 
 Open the site and pick a server. Each one is published at `https://mcp.bolha.io/<slug>/mcp`
