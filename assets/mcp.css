@@ -1,4 +1,4 @@
-/* mcp's own rules, on top of style.css (synced from open/gcn/ui, never edited here). Tokens only. */
+/* mcp's own rules, on top of style.css (synced from open/base/ui, never edited here). Tokens only. */
 .server{margin-bottom:18px}
 .server-name{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 8px;color:var(--text);font-size:1.35rem}
 .server h3{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);font-weight:600;margin:20px 0 8px}
