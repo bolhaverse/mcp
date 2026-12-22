@@ -118,6 +118,7 @@ It listens on 127.0.0.1:8080; put it behind your reverse proxy with HTTPS. Setti
 | Variable | Default | Meaning |
 |---|---|---|
 | `MCP_LISTEN` | `:8080` | address to listen on (`host:port` or `:port`); the healthcheck follows it |
+| `MCP_METRICS_LISTEN` | off | where `/metrics` (Prometheus) listens, like `:9090`; a port of its own, with no sign-in: never publish it |
 | `MCP_LANG` | `en` | language when the browser asks for neither pt nor en |
 | `MCP_FAMILY` | `bolha` | the look: `bolha` (yellow) or `gcn` (red) |
 | `MCP_PUBLIC_URL` | `https://mcp.bolha.io` | where the servers are published (`<url>/<slug>/mcp`); its host is the Host header of the status check |

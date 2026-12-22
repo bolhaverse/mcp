@@ -7,10 +7,13 @@ import (
 	"html/template"
 	"io/fs"
 	"log"
+	"log/slog"
 	"net/http"
 	"runtime/debug"
 
 	"gitlab.gutocarvalho.net/open/bolha/mcp/internal/relnotes"
+
+	"gitlab.gutocarvalho.net/open/base/goweb/probe"
 )
 
 type server struct {
@@ -18,18 +21,18 @@ type server struct {
 	tmpl    *template.Template
 	catalog []mcpServer
 	check   *checker
+
+	probes *probe.Probes // /livez, /readyz and the stop
 }
 
 func newServer(cfg config, tmpl *template.Template, catalog []mcpServer, check *checker) *server {
-	return &server{cfg: cfg, tmpl: tmpl, catalog: catalog, check: check}
+	return &server{probes: probe.New(), cfg: cfg, tmpl: tmpl, catalog: catalog, check: check}
 }
 
 func (s *server) routes() http.Handler {
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
-		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-		fmt.Fprintln(w, "ok")
-	})
+	s.probes.Register(mux)                      // /livez and /readyz
+	mux.Handle("GET /healthz", s.probes.Live()) // the old name, for the container healthcheck
 	mux.HandleFunc("GET /robots.txt", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		fmt.Fprint(w, "User-agent: *\nAllow: /\n") // a public showcase: meant to be found
@@ -76,7 +79,7 @@ func recoverPanics(next http.Handler) http.Handler {
 				if v == http.ErrAbortHandler {
 					panic(v)
 				}
-				log.Printf("panic: %s %s: %v\n%s", r.Method, r.URL.Path, v, debug.Stack())
+				slog.Error("panic", "method", r.Method, "path", r.URL.Path, "panic", fmt.Sprint(v), "stack", string(debug.Stack()))
 				http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
 			}
 		}()

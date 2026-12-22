@@ -7,7 +7,6 @@ package main
 import (
 	"context"
 	"embed"
-	"errors"
 	"flag"
 	"fmt"
 	"html/template"
@@ -20,6 +19,9 @@ import (
 	"strings"
 	"syscall"
 	"time"
+
+	"gitlab.gutocarvalho.net/open/base/goweb/logkit"
+	"gitlab.gutocarvalho.net/open/base/goweb/metrics"
 )
 
 //go:embed templates/*.html
@@ -36,6 +38,8 @@ type config struct {
 	family    string        // bolha (yellow) or gcn (red): the look, see VISUAL.md
 	publicURL string        // where the servers are published: <publicURL>/<slug>/mcp
 	every     time.Duration // how often the status of every server is checked
+
+	metrics metrics.Config // the /metrics listener; off when empty
 }
 
 func env(key, fallback string) string {
@@ -65,6 +69,10 @@ func loadConfig() (config, error) {
 	}
 	if _, _, err := net.SplitHostPort(c.listen); err != nil {
 		return c, fmt.Errorf("MCP_LISTEN must be host:port or :port, got %q", c.listen)
+	}
+	c.metrics.Listen = os.Getenv("MCP_METRICS_LISTEN")
+	if c.metrics.Check() != nil {
+		return c, fmt.Errorf("MCP_METRICS_LISTEN must be host:port or :port, got %q", c.metrics.Listen)
 	}
 	if _, ok := translations[c.lang]; !ok {
 		return c, fmt.Errorf("MCP_LANG must be pt or en, got %q", c.lang)
@@ -111,24 +119,26 @@ func main() {
 	if *health {
 		os.Exit(healthcheck())
 	}
+	logkit.Init("mcp", version) // one JSON object per line from here on
 	cfg, err := loadConfig()
 	if err != nil {
-		log.Fatal(err)
+		logkit.Fatal(err)
 	}
 	tmpl, err := template.ParseFS(templateFS, "templates/*.html")
 	if err != nil {
-		log.Fatal(err)
+		logkit.Fatal(err)
 	}
 	catalog, err := loadCatalog(catalogJSON)
 	if err != nil {
-		log.Fatal(err)
+		logkit.Fatal(err)
 	}
 	u, _ := url.Parse(cfg.publicURL) // checked in loadConfig
 	check := newChecker(catalog, u.Host)
 	s := newServer(cfg, tmpl, catalog, check)
+	m := s.newMetrics()
 	srv := &http.Server{
 		Addr:              cfg.listen,
-		Handler:           s.routes(),
+		Handler:           m.HTTP(s.routes()),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      30 * time.Second, // keep every handler's own budget below this
@@ -138,16 +148,11 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	go check.run(ctx, cfg.every)
-	go func() {
-		<-ctx.Done()
-		shutdown, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-		defer cancel()
-		if err := srv.Shutdown(shutdown); err != nil {
-			log.Printf("shutdown: %v", err)
-		}
-	}()
+	if err := m.Start(ctx, cfg.metrics.Listen); err != nil {
+		logkit.Fatal(err)
+	}
 	log.Printf("mcp %s listening on %s", version, cfg.listen)
-	if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
-		log.Fatal(err)
+	if err := s.probes.Serve(ctx, srv); err != nil { // returns after the requests in flight end
+		logkit.Fatal(err)
 	}
 }

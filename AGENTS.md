@@ -19,7 +19,8 @@ Run it: `go run .` and open http://127.0.0.1:8080. Settings are MCP_* variables
 
 | File | What it holds |
 |---|---|
-| `main.go` | config from env (MCP_LISTEN, MCP_LANG, MCP_FAMILY, MCP_PUBLIC_URL, MCP_CHECK_EVERY), `-healthcheck`, the HTTP server with its timeouts, graceful shutdown, starts the checker |
+| `main.go` | config from env (MCP_LISTEN, MCP_LANG, MCP_FAMILY, MCP_PUBLIC_URL, MCP_CHECK_EVERY), `-healthcheck`, the HTTP server with its timeouts, JSON logs and the stop (goweb `logkit`, `probe`), starts the checker |
+| `ops.go`, `ops_test.go` | `/metrics`, `/livez`, `/readyz` (goweb decisions 0018, 0020): `/metrics` only on the MCP_METRICS_LISTEN listener, never on the app's port |
 | `servers.json` | the catalog: every MCP server we offer, texts in pt and en, internal probe address (never shown) |
 | `catalog.go` | loads and validates `servers.json` (embedded) |
 | `status.go` | the checker: MCP `initialize` to each server every minute, last status in memory |
